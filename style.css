@@ -1,0 +1,488 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.game-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    width: 100%;
+    height: 100vh;
+    max-width: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* 游戏头部 */
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 2.5em;
+}
+
+.game-mode {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    background: #f0f0f0;
+    color: #333;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    font-weight: bold;
+    min-width: 100px;
+    touch-action: manipulation;
+}
+
+.mode-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.mode-btn:active {
+    transform: scale(0.95);
+    background: #d0d0d0;
+}
+
+.mode-btn.active {
+    background: #667eea;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 游戏内容区域 */
+.game-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 游戏主界面 */
+.game-main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 18px;
+}
+
+.player {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.player.current {
+    background: #667eea;
+    color: white;
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+.vs {
+    color: #666;
+    font-weight: bold;
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.game-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #667eea;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    touch-action: manipulation;
+    min-width: 80px;
+}
+
+.game-controls button:hover {
+    background: #5a6fd8;
+    transform: translateY(-1px);
+}
+
+.game-controls button:active {
+    transform: scale(0.95);
+    background: #4a5fc8;
+}
+
+/* AI难度选择 */
+.ai-difficulty {
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.ai-difficulty h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.difficulty-btn {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 20px;
+    background: #f0f0f0;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    touch-action: manipulation;
+    min-width: 80px;
+}
+
+.difficulty-btn:hover {
+    background: #e0e0e0;
+}
+
+.difficulty-btn:active {
+    transform: scale(0.95);
+    background: #d0d0d0;
+}
+
+.difficulty-btn.active {
+    background: #667eea;
+    color: white;
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+/* 棋盘容器 */
+.board-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+    background: #f0e68c;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-height: 0;
+}
+
+/* 棋盘 */
+.board {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(20px, 1fr));
+    grid-template-rows: repeat(15, minmax(20px, 1fr));
+    gap: 0;
+    background: #f0e68c;
+    border: 2px solid #8b4513;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    touch-action: none;
+}
+
+/* 棋盘格子 */
+.cell {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #8b4513;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.1s ease;
+    touch-action: manipulation;
+}
+
+.cell:active {
+    background: rgba(102, 126, 234, 0.2);
+    transform: scale(0.95);
+}
+
+/* 棋子 */
+.stone {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    cursor: default;
+    touch-action: none;
+}
+
+.stone.black {
+    background: radial-gradient(circle at 30% 30%, #666, #000);
+}
+
+.stone.white {
+    background: radial-gradient(circle at 30% 30%, #fff, #ccc);
+}
+
+/* 游戏状态 */
+.game-status {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.game-status p {
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* 技巧学习界面 */
+.learning-content {
+    width: 100%;
+    max-width: 800px;
+}
+
+.learning-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.learning-header h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 2em;
+}
+
+.learning-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #f0f0f0;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    font-weight: bold;
+    touch-action: manipulation;
+    min-width: 100px;
+    margin: 5px;
+}
+
+.nav-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.nav-btn:active {
+    transform: scale(0.95);
+    background: #d0d0d0;
+}
+
+.nav-btn.active {
+    background: #667eea;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.learning-tabs {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 300px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+.tab-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.tab-content li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.tab-content li:last-child {
+    border-bottom: none;
+}
+
+.tactic-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.tactic-item h4 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.tactic-item p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.tab-content p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #666;
+    font-size: 16px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-header h1 {
+        font-size: 2em;
+    }
+    
+    .board {
+        grid-template-columns: repeat(15, 30px);
+        grid-template-rows: repeat(15, 30px);
+    }
+    
+    .cell {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .stone {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .player-info {
+        font-size: 16px;
+    }
+    
+    .game-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 10px;
+        margin: 10px;
+    }
+    
+    .game-header h1 {
+        font-size: 1.5em;
+    }
+    
+    .mode-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    .board {
+        grid-template-columns: repeat(15, 25px);
+        grid-template-rows: repeat(15, 25px);
+    }
+    
+    .cell {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .stone {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* 胜利动画 */
+@keyframes winAnimation {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.win-stone {
+    animation: winAnimation 1s ease-in-out infinite;
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>五子棋游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>五子棋游戏</h1>
+            <div class="game-mode">
+                <button class="mode-btn active" data-mode="two-player">双人对战</button>
+                <button class="mode-btn" data-mode="ai">电脑对战</button>
+                <button class="mode-btn" data-mode="learning">技巧学习</button>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <!-- 游戏主界面 -->
+            <div class="game-main" id="gameMain">
+                <div class="game-info">
+                    <div class="player-info">
+                        <span class="player current" id="player1">黑方</span>
+                        <span class="vs">VS</span>
+                        <span class="player" id="player2">白方</span>
+                    </div>
+                    <div class="game-controls">
+                        <button id="restartBtn">重新开始</button>
+                        <button id="undoBtn">悔棋</button>
+                    </div>
+                </div>
+
+                <!-- AI难度选择 -->
+                <div class="ai-difficulty" id="aiDifficulty" style="display: none;">
+                    <h3>选择难度</h3>
+                    <button class="difficulty-btn active" data-difficulty="easy">简单</button>
+                    <button class="difficulty-btn" data-difficulty="medium">中等</button>
+                    <button class="difficulty-btn" data-difficulty="hard">困难</button>
+                </div>
+
+                <!-- 棋盘 -->
+                <div class="board-container">
+                    <div class="board" id="board"></div>
+                </div>
+
+                <!-- 游戏状态 -->
+                <div class="game-status" id="gameStatus">
+                    <p>黑方先行</p>
+                </div>
+            </div>
+
+            <!-- 技巧学习界面 -->
+            <div class="learning-content" id="learningContent" style="display: none;">
+                <div class="learning-header">
+                    <h2>五子棋技巧学习</h2>
+                    <div class="learning-nav">
+                        <button class="nav-btn active" data-tab="rules">基本规则</button>
+                        <button class="nav-btn" data-tab="tactics">常用战术</button>
+                        <button class="nav-btn" data-tab="examples">经典棋局</button>
+                    </div>
+                </div>
+
+                <div class="learning-tabs">
+                    <!-- 基本规则 -->
+                    <div class="tab-content active" id="rules">
+                        <h3>基本规则</h3>
+                        <ul>
+                            <li>1. 五子棋使用15×15或19×19的棋盘，本游戏使用15×15棋盘。</li>
+                            <li>2. 黑白双方轮流落子，黑方先行。</li>
+                            <li>3. 率先在横、竖、斜方向上连成五子的一方获胜。</li>
+                            <li>4. 落子后不可移动，也不可悔棋（除非游戏提供悔棋功能）。</li>
+                            <li>5. 如果棋盘下满仍未分出胜负，则为平局。</li>
+                        </ul>
+                    </div>
+
+                    <!-- 常用战术 -->
+                    <div class="tab-content" id="tactics">
+                        <h3>常用战术</h3>
+                        <div class="tactic-item">
+                            <h4>1. 三三战术</h4>
+                            <p>同时形成两个活三，使对手无法同时防守。</p>
+                        </div>
+                        <div class="tactic-item">
+                            <h4>2. 四四战术</h4>
+                            <p>同时形成两个冲四，使对手无法同时防守。</p>
+                        </div>
+                        <div class="tactic-item">
+                            <h4>3. 冲四活三</h4>
+                            <p>同时形成一个冲四和一个活三，是必胜的组合。</p>
+                        </div>
+                        <div class="tactic-item">
+                            <h4>4. 活四</h4>
+                            <p>形成四个连续的棋子，且两端都没有被阻挡，下一手即可形成五子连线。</p>
+                        </div>
+                    </div>
+
+                    <!-- 经典棋局 -->
+                    <div class="tab-content" id="examples">
+                        <h3>经典棋局</h3>
+                        <p>1. 浦月局：黑方必胜的开局之一，以第三手棋落在天元的斜线上为特征。</p>
+                        <p>2. 花月局：黑方必胜的开局，第三手棋落在天元的横线上。</p>
+                        <p>3. 寒星局：平衡的开局，双方都有机会获胜。</p>
+                        <p>4. 疏星局：白方有一定优势的开局。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
